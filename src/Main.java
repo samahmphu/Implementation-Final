@@ -24,6 +24,7 @@ public class Main {
                                 break recoverMenu;
                             default:
                                 System.out.println("Input " + input);
+                                Reader.findSolution()
                         }
                     }
                     break;
