@@ -55,15 +55,11 @@ public class Main {
                     }
                     break;
                 case "3":
-                    nameMenu:
-                    while (true) {
                         System.out.println("Current name: " + username);
                         System.out.print("New name: ");
                         input = sc.next();
                         username = input;
                         System.out.println("Username has been set to " + username);
-                        break nameMenu;
-                    }
                     break;
                 case "4":
                     break mainMenu;
