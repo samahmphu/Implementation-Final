@@ -18,8 +18,8 @@ public class Main {
 
         mainMenu:
         while (true){
-            System.out.println("Welcome, " + username);
-            System.out.println("\n1. Recover a problem");
+            System.out.println("\nWelcome, " + username);
+            System.out.println("1. Recover a problem");
             System.out.println("2. See found solutions");
             System.out.println("3. Change username");
             System.out.println("4. Quit application");
@@ -31,15 +31,19 @@ public class Main {
                         System.out.println("\nEnter a problem to recover! Otherwise enter '0' to return to the main menu.");
                         System.out.print("Problem: ");
                         input = sc.next();
+
+                        // ignore equal sign
+                        input = input.replace("=","");
+
                         if (input.equals("0")) {
                             break recoverMenu;
                         } else {
                             if (Solutions.containsKey(input)) {
-                                System.out.println(Solutions.get(input));
+                                System.out.println(Solutions.get(input) + "=");
                             } else {
                                 try {
                                     String solution = Reader.findSolution(input);
-                                    System.out.println(solution);
+                                    System.out.println(solution + "=");
                                     Solutions.put(input, solution);
                                 } catch (Exception e) {
                                     System.out.println("Something went wrong with your input. Please try again!");
