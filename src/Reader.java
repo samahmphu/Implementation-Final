@@ -1,14 +1,27 @@
+import java.util.ArrayList;
+
 public class Reader {
 
     public static String findSolution(String digits) {
-        String result = solutionHelper(digits, 0, "", 0, 0);
-        return result == null ? "IMPOSSIBLE" : result;
+
+        ArrayList<String> solutions = new ArrayList<>();
+
+        solutionHelper(digits, 0, "", 0, 0, solutions);
+        if (solutions.isEmpty()) {
+            return "IMPOSSIBLE";
+        }
+
+        return " " + String.join("\n ", solutions);
+
     }
 
-    public static String solutionHelper(String digits, int index, String expression,
-                                      long sum, long currentTerm) {
+    public static void solutionHelper(String digits, int index, String expression,
+                                      long sum, long currentTerm, ArrayList<String> solutions) {
         if (index == digits.length()) {
-            return sum + currentTerm == 2000 ? expression : null;
+            if  (sum + currentTerm == 2000) {
+                solutions.add(expression + "=");
+            }
+            return;
         }
 
         for (int end = index + 1; end <= digits.length(); end++) {
@@ -20,35 +33,20 @@ public class Reader {
             long num = Long.parseLong(nextDigits);
 
             if (index == 0) {
-                String result = solutionHelper(digits, end, nextDigits, 0, num); {
-                    if (result != null) {
-                        return result;
-                    }
-                }
+                solutionHelper(digits, end, nextDigits, 0, num, solutions);
                 continue;
-            }
+                }
 
             long finishedSum = sum + currentTerm;
 
-            String result = solutionHelper(digits,end,expression+ "+" + nextDigits, finishedSum, num);
+            solutionHelper(digits,end,expression+ "+" + nextDigits, finishedSum, num, solutions);
 
-            if (result != null) {
-                return result;
-            }
 
-            result = solutionHelper(digits, end, expression + "-" + nextDigits,
-                    finishedSum, -num);
+            solutionHelper(digits, end, expression + "-" + nextDigits,
+                    finishedSum, -num, solutions);
 
-            if (result != null) {
-                return result;
-            }
-            result = solutionHelper(digits,end,expression+ "*" + nextDigits, sum, currentTerm * num);
-            if (result != null) {
-                return result;
-            }
+            solutionHelper(digits,end,expression+ "*" + nextDigits, sum, currentTerm * num, solutions);
 
         }
-
-        return null;
     }
 }

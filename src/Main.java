@@ -39,11 +39,11 @@ public class Main {
                             break recoverMenu;
                         } else {
                             if (Solutions.containsKey(input)) {
-                                System.out.println(Solutions.get(input) + "=");
+                                System.out.println(Solutions.get(input));
                             } else {
                                 try {
                                     String solution = Reader.findSolution(input);
-                                    System.out.println(solution + "=");
+                                    System.out.println(solution);
                                     Solutions.put(input, solution);
                                 } catch (Exception e) {
                                     System.out.println("Something went wrong with your input. Please try again!");
